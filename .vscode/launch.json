@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
       {
-        "name": "C#: Dungeon_Slime Debug",
+        "name": "C#: Dungeon Slime Debug",
         "type": "dotnet",
         "request": "launch",
-        "projectPath": "${workspaceFolder}/Dungeon_Slime.csproj"
+        "projectPath": "${workspaceFolder}/Dungeon Slime.csproj"
       }
     ],
   }

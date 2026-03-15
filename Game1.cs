@@ -1,22 +1,16 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Enthalpy;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace Dungeon_Slime;
 
-public class Game1 : Game
+public class Game1 : Core
 {
-    private GraphicsDeviceManager _graphics; // class to interact with the graphics card
-    private SpriteBatch _spriteBatch; // 2D rendering
+    private Texture2D _blackblocko;
 
-    public Game1() // put core systems initialization here
-    {
-        /* this initialize and manage the graphics device, it handle tasks like screen res, toggling between fullscreen and windowed mode, and managing the GraphicsDevice class, which is a interface between the game and the GPU
-          */
-        _graphics = new GraphicsDeviceManager(this);
-        Content.RootDirectory = "Content";
-        IsMouseVisible = true;
-    }
+    public Game1()
+        : base("Dungeon Slime", 1280, 720, false) { }
 
     protected override void Initialize() // game related initialization its here
     {
@@ -28,9 +22,8 @@ public class Game1 : Game
 
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
-
         // TODO: use this.Content to load your game content here
+        _blackblocko = Content.Load<Texture2D>("Images/BlackBlocko");
     }
 
     protected override void Update(GameTime gameTime) // gameTime = delta time in Unity
@@ -49,8 +42,10 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
-
         // TODO: Add your drawing code here
+        SpriteBatch.Begin();
+        SpriteBatch.Draw(_blackblocko, new Vector2(100, 100), Color.White);
+        SpriteBatch.End();
 
         base.Draw(gameTime);
     }
