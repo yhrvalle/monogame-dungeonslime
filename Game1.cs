@@ -44,7 +44,17 @@ public class Game1 : Core
         GraphicsDevice.Clear(Color.CornflowerBlue);
         // TODO: Add your drawing code here
         SpriteBatch.Begin();
-        SpriteBatch.Draw(_blackblocko, new Vector2(100, 100), Color.White);
+        SpriteBatch.Draw(
+            _blackblocko,
+            new Vector2(Window.ClientBounds.Width * 0.5f, Window.ClientBounds.Height * 0.5f), // with origin parameter setted to the center of the texture, doesnt need to use the texture size to calculate the position.
+            null, // requires and Rectangle object to "cut" the texture.
+            Color.White * 0.5f, // multiplying this value changes the opacity
+            MathHelper.ToRadians(45),
+            new Vector2(_blackblocko.Width, _blackblocko.Height) * 0.5f, // origin parameter
+            1f,
+            SpriteEffects.None, // its used to flip the sprite, using the bitwise or can be flipped in both axis
+            0f // layer depth
+        );
         SpriteBatch.End();
 
         base.Draw(gameTime);
